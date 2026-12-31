@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Khmer", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Khmer", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-status-ok: var(--status-ok);
+  --color-status-warn: var(--status-warn);
+  --color-status-err: var(--status-err);
+}
+
+:root,
+.dark {
+  --background: #0b0d11;
+  --foreground: #e6eaf2;
+  --card: #11141b;
+  --card-foreground: #e6eaf2;
+  --popover: #151922;
+  --popover-foreground: #e6eaf2;
+  --primary: #e5953a;
+  --primary-foreground: #0b0d11;
+  --secondary: #181d27;
+  --secondary-foreground: #d3dae6;
+  --muted: #141820;
+  --muted-foreground: #8a94a6;
+  --accent: #1d2330;
+  --accent-foreground: #f2f5fa;
+  --destructive: #d94c4c;
+  --destructive-foreground: #ffffff;
+  --border: #222733;
+  --input: #262c3a;
+  --ring: #e5953a;
+  --surface: #0f1218;
+  --surface-hover: #171c26;
+  --status-ok: #29a36a;
+  --status-warn: #d98f2b;
+  --status-err: #d94c4c;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  button:not(:disabled),
+  a[href],
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.khmer-text {
+  font-family: "Noto Sans Khmer", var(--font-sans);
+  line-height: 1.75;
+}
+
+/* Subtle studio scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0d11;
+}
+::-webkit-scrollbar-thumb {
+  background: #222733;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #303748;
+}

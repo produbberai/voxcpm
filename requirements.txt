@@ -1,0 +1,33 @@
+# VoxCPM 2 AI Voice Cloning Studio — Python Backend Dependencies
+# Tested on Python 3.10 - 3.12 (Python 3.10 recommended on Windows 10/11)
+#
+# IMPORTANT: Install PyTorch with CUDA 12.x FIRST before running pip install -r requirements.txt:
+#   Windows / Linux CUDA 12.4:
+#     pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
+#   CPU-only fallback:
+#     pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+
+voxcpm>=2.0.0
+transformers>=4.46.0
+huggingface-hub>=0.26.0
+
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.17
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+python-dotenv>=1.0.1
+aiofiles>=24.1.0
+
+# Audio processing
+soundfile>=0.12.1
+librosa>=0.10.2
+numpy>=1.26.0,<2.2.0
+scipy>=1.13.0
+
+# Database (SQLite default; install psycopg2-binary for PostgreSQL)
+sqlalchemy>=2.0.35
+
+# System & GPU monitoring
+psutil>=6.1.0
+nvidia-ml-py>=12.560.30
